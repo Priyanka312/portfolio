@@ -1,0 +1,18 @@
+{
+  "name": "portfolio-v2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Priyanka Silveri's portfolio with PriBot, an AI assistant that answers only from her resume.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@elevenlabs/client": "^1.11.0"
+  }
+}

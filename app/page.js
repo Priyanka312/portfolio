@@ -60,12 +60,11 @@ export default function Home() {
           </div>
           <div className="heroText">
             <div className="eyebrow">{person.tagline.toUpperCase()}</div>
-            <p className="headline">
-              {person.headline.map(([plain, gold], i) => <span key={i}>{plain}{gold && <em>{gold}</em>}{i < person.headline.length - 1 ? ' ' : ''}</span>)}
-              <span className="caret" aria-hidden="true">|</span>
-            </p>
             <div className="keys">{person.keywords.map((k) => <span key={k}>{k}</span>)}</div>
             <p className="intro">{person.intro}</p>
+            <p className="headline">
+              {person.headline.map(([plain, gold], i) => <span key={i} className="hl">{plain}{gold && <em>{gold}</em>}{i === person.headline.length - 1 && <span className="caret" aria-hidden="true">|</span>}</span>)}
+            </p>
           </div>
         </div>
       </section>

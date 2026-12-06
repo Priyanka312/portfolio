@@ -17,7 +17,17 @@ function Eyebrow({ children }) {
 
 
 
+const NAV = [['about', 'About'], ['skills', 'Skills'], ['education', 'Education'], ['work', 'Work'], ['projects', 'Projects'], ['contact', 'Contact']];
+
 export default function Home() {
+  // Highlight the section in view.
+  const [active, setActive] = useState('about');
+  useEffect(() => {
+    const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-40% 0px -55% 0px' });
+    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => obs.disconnect();
+  }, []);
+
   // "Try it" on the PriBot card (#pribot) opens the assistant.
   useEffect(() => {
     const onHash = () => { if (location.hash === '#pribot') window.dispatchEvent(new Event('pribot:open')); };
@@ -29,8 +39,13 @@ export default function Home() {
   return (
     <main>
       <nav className="nav" aria-label="Sections">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a>
-        <a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <div className="wrap navIn">
+          {NAV.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined} aria-current={active === id ? 'true' : undefined}>{label}</a>)}
+          <span className="navBtns">
+            <a className="btn sm" href="#projects">Projects</a>
+            <a className="btn sm gold" href={person.resume} target="_blank" rel="noreferrer">Resume</a>
+          </span>
+        </div>
       </nav>
 
       <section id="about" className="wrap hero">
@@ -48,10 +63,6 @@ export default function Home() {
             </p>
             <p className="intro">{person.intro}</p>
             <div className="keys">{person.keywords.map((k) => <span key={k}>{k}</span>)}</div>
-            <div className="btns">
-              <a className="btn gold" href="#projects">See my projects</a>
-              <a className="btn" href={person.resume} target="_blank" rel="noreferrer">Resume</a>
-            </div>
           </div>
         </div>
       </section>

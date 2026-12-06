@@ -111,7 +111,25 @@ function Deep({ p, x, live, pics }) {
       </Sec>
 
       <Sec eyebrow="EXECUTION MODEL" title={x.execTitle}>
-        <div className="exec">{x.exec.map((e) => <div key={e.k}><span className="kind">{e.k}</span><b>{e.t}</b><p>{e.d}</p></div>)}</div>
+        <div className="xm">
+          <div className="xmBox">
+            <span className="kind">Parallel</span><b>Store × item searches</b>
+            <div className="lanes">{x.exec.parallel.lanes.map((l, i) => <div key={l} className="lane"><span>{l}</span><i style={{ animationDelay: `${i * 0.15}s` }} /></div>)}</div>
+            <div className="xmNote">⇉ {x.exec.parallel.note}</div>
+          </div>
+          <div className="xmBox">
+            <span className="kind">Sequential</span><b>The main pipeline</b>
+            <div className="chain">{x.exec.sequential.chain.map((c, i) => <span key={c} className="chip" style={{ animationDelay: `${i * 0.5}s` }}>{c}</span>)}</div>
+            <div className="xmNote">→ {x.exec.sequential.note}</div>
+          </div>
+          <div className="xmBox">
+            <span className="kind">Fallback</span><b>Always answers</b>
+            <div className="fb">{x.exec.fallback.rows.map(([a, b, c]) => (
+              <div key={a} className="fbRow"><span className="ok">{a}</span><span className="arr"><em>✕ {b}</em>→</span><span className="alt">{c}</span></div>
+            ))}</div>
+            <div className="xmNote">✓ {x.exec.fallback.note}</div>
+          </div>
+        </div>
       </Sec>
 
       <Sec eyebrow="WHAT IT’S BUILT ON" title={x.builtTitle}>

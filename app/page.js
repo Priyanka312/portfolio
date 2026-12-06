@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Skills from '../components/Skills.js';
 import ChatBot from '../components/ChatBot.js';
 import NeuralCard from '../components/NeuralCard.js';
@@ -8,8 +8,11 @@ import { person, education, jobs, ships, duration } from '../lib/profile.js';
 // Shows the picture if the file exists in /public/images, otherwise the fallback text.
 function Pic({ src, alt, fallback }) {
   const [ok, setOk] = useState(Boolean(src));
+  const ref = useRef(null);
+  // An image can fail before React attaches onError (server-rendered page), so check once on mount too.
+  useEffect(() => { const i = ref.current; if (i && i.complete && !i.naturalWidth) setOk(false); }, []);
   if (!src || !ok) return fallback;
-  return <img src={src} alt={alt} onError={() => setOk(false)} />;
+  return <img ref={ref} src={src} alt={alt} onError={() => setOk(false)} />;
 }
 
 function Eyebrow({ children }) {
@@ -54,7 +57,7 @@ export default function Home() {
         <h1>{person.name}</h1>
         <div className="heroRow">
           <div className="photoWrap">
-            <div className="photo"><Pic src="/images/photo.jpg" alt={person.name} fallback="PS" /></div>
+            <div className="photo"><Pic src="/images/photo.jpg" alt={person.name} fallback={<img src="/avatar.jpg" alt={person.name} />} /></div>
             <span className="loc">{person.location}</span>
             <div className="neural"><NeuralCard key={replay} active onReplay={() => setReplay((n) => n + 1)} /></div>
           </div>

@@ -113,8 +113,9 @@ function Deep({ p, x, live, pics }) {
         <div className="exec">{x.exec.map((e) => <div key={e.k}><span className="kind">{e.k}</span><b>{e.t}</b><p>{e.d}</p></div>)}</div>
       </Sec>
 
-      <Sec eyebrow="WHAT IT’S BUILT ON" title="Real APIs, not a mock-up.">
-        <dl className="built">{x.builtOn.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <Sec eyebrow="WHAT IT’S BUILT ON" title={x.builtTitle}>
+        <div className="builtGrid">{x.builtOn.map(([k, v]) => <div key={k}><span>{k}</span><p>{v}</p></div>)}</div>
+        {x.liveTitle && <div className="liveBox"><b><i aria-hidden="true" />{x.liveTitle}</b><p>{x.liveBody}</p></div>}
       </Sec>
 
       {pics.length > 0 && <Sec eyebrow="SCREENS" title="Inside the app."><div className="gallery">{pics.map((src) => <img key={src} src={src} alt={`${p.name} screenshot`} loading="lazy" />)}</div></Sec>}

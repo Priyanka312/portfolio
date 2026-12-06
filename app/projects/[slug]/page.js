@@ -111,23 +111,26 @@ function Deep({ p, x, live, pics }) {
       </Sec>
 
       <Sec eyebrow="EXECUTION MODEL" title={x.execTitle}>
-        <div className="xm">
-          <div className="xmBox">
-            <span className="kind">Parallel</span><b>Store × item searches</b>
-            <div className="lanes">{x.exec.parallel.lanes.map((l, i) => <div key={l} className="lane"><span>{l}</span><i style={{ animationDelay: `${i * 0.15}s` }} /></div>)}</div>
-            <div className="xmNote">⇉ {x.exec.parallel.note}</div>
+        <div className="xp">
+          <div className="xpRow">
+            <div className="xpLabel hi">{x.exec.parallel.label}</div>
+            <div className="xpPar">{x.exec.parallel.cells.map((c) => <span key={c} className="xpBox on">{c}</span>)}</div>
+            <div className="xpNote">{x.exec.parallel.note}</div>
           </div>
-          <div className="xmBox">
-            <span className="kind">Sequential</span><b>The main pipeline</b>
-            <div className="chain">{x.exec.sequential.chain.map((c, i) => <span key={c} className="chip" style={{ animationDelay: `${i * 0.5}s` }}>{c}</span>)}</div>
-            <div className="xmNote">→ {x.exec.sequential.note}</div>
-          </div>
-          <div className="xmBox">
-            <span className="kind">Fallback</span><b>Always answers</b>
-            <div className="fb">{x.exec.fallback.rows.map(([a, b, c]) => (
-              <div key={a} className="fbRow"><span className="ok">{a}</span><span className="arr"><em>✕ {b}</em>→</span><span className="alt">{c}</span></div>
+          <div className="xpRow">
+            <div className="xpLabel">{x.exec.sequential.label}</div>
+            <div className="xpSeq">{x.exec.sequential.chain.map((c, i) => (
+              <span key={c} className="xpStep">{i > 0 && <svg className="xpArrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h36M30 1l6 5-6 5" /></svg>}<span className="xpBox">{c}</span></span>
             ))}</div>
-            <div className="xmNote">✓ {x.exec.fallback.note}</div>
+            <div className="xpNote">{x.exec.sequential.note}</div>
+          </div>
+          <div className="xpRow">
+            <div className="xpLabel hi">{x.exec.fallback.label}</div>
+            <div className="xpFork">
+              <span className="xpBox">{x.exec.fallback.from}</span>
+              <svg className="xpBranch" viewBox="0 0 70 90" aria-hidden="true"><path d="M0 45 L60 12 M54 8l7 4-5 6" /><path className="dash" d="M0 45 L60 78 M55 83l6-5-7-3" /></svg>
+              <div className="xpEnds"><span className="xpBox plain">{x.exec.fallback.main}</span><span className="xpBox on dashed">{x.exec.fallback.alt}</span></div>
+            </div>
           </div>
         </div>
       </Sec>

@@ -229,3 +229,4 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 .liveBox i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); animation: livePulse 1.6s ease-in-out infinite; }
 .liveBox p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
 @keyframes livePulse { 50% { opacity: .35; } }
+.builtGrid > div:has(span:only-child) { }

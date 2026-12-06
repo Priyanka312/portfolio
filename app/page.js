@@ -62,7 +62,7 @@ export default function Home() {
         <Eyebrow>EDUCATION</Eyebrow>
         <h2>My academic path</h2>
         <article className="card" style={{ '--c': '#E5484D' }}>
-          <div className="logo"><Pic src={education.logo} alt={education.school} fallback="Drexel" /></div>
+          <div className="logo" style={education.logoBg ? { background: education.logoBg } : undefined}><Pic src={education.logo} alt={education.school} fallback="Drexel" /></div>
           <div className="body">
             <div className="title">{education.school}</div>
             <div className="role">{education.degree}</div>

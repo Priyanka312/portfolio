@@ -84,9 +84,10 @@ function Deep({ p, x, live, pics }) {
       <Sec eyebrow="THE PROBLEM" title={x.problemTitle}><p className="dBody">{x.problemBody}</p></Sec>
 
       <Sec eyebrow="HOW A REQUEST FLOWS" title={x.flowTitle} intro={x.flowIntro}>
+        <div className="legend"><span className="lg agent" /> agent: does its own step with its tools <span className="lg" /> you or the workflow</div>
         <ol className="flow">
           {x.flow.map((f, i) => (
-            <li key={i} className={f.parallel ? 'par' : undefined}>
+            <li key={i} className={[f.parallel && 'par', f.agent && 'agent'].filter(Boolean).join(' ') || undefined}>
               <b>{f.t}</b>
               {f.cells && <div className="cells">{f.cells.map((c) => <span key={c}>{c}</span>)}<span className="more">+ more, all at once</span></div>}
               <span className="fd">{f.d}</span>

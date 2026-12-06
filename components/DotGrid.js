@@ -25,7 +25,7 @@ export default function DotGrid({ dotColor = 'rgba(242,179,61,0.5)' }) {
   const lastTsRef     = useRef(null)
   const nextCometRef  = useRef(COMET_INTERVAL_MIN + Math.random() * (COMET_INTERVAL_MAX - COMET_INTERVAL_MIN))
   const cometTimerRef = useRef(0)
-  const mobileRef     = useRef(isTouchDevice())
+  const mobileRef     = useRef(false) // set in the effect (no window during server rendering)
 
   const spawnComet = useCallback((w, h) => {
     const fromTop = Math.random() < 0.6

@@ -57,7 +57,6 @@ export default function Home() {
         <div className="heroRow">
           <div className="photoWrap">
             <div className="photo"><Pic src="/images/photo.jpg" alt={person.name} fallback={<img src="/avatar.jpg" alt={person.name} />} /></div>
-            <span className="loc">{person.location}</span>
             <div className="neural"><NeuralCard key={replay} active onReplay={() => setReplay((n) => n + 1)} /></div>
           </div>
           <div className="heroText">

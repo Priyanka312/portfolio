@@ -54,7 +54,6 @@ export default function Home() {
       </nav>
 
       <section id="about" className="wrap hero">
-        <h1>{person.name}</h1>
         <div className="heroRow">
           <div className="photoWrap">
             <div className="photo"><Pic src="/images/photo.jpg" alt={person.name} fallback={<img src="/avatar.jpg" alt={person.name} />} /></div>
@@ -62,6 +61,7 @@ export default function Home() {
             <div className="neural"><NeuralCard key={replay} active onReplay={() => setReplay((n) => n + 1)} /></div>
           </div>
           <div className="heroText">
+            <h1>{person.name}</h1>
             <div className="eyebrow">{person.tagline.toUpperCase()}</div>
             <div className="keys">{person.keywords.map((k) => <span key={k}>{k}</span>)}</div>
             <p className="intro">{person.intro}</p>

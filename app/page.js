@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Skills from '../components/Skills.js';
 import ChatBot from '../components/ChatBot.js';
+import NeuralCard from '../components/NeuralCard.js';
 import { person, education, jobs, ships } from '../lib/profile.js';
 
 // Shows the picture if the file exists in /public/images, otherwise the fallback text.
@@ -22,6 +23,7 @@ const NAV = [['about', 'About'], ['skills', 'Skills'], ['education', 'Education'
 export default function Home() {
   // Highlight the section in view.
   const [active, setActive] = useState('about');
+  const [replay, setReplay] = useState(0);
   useEffect(() => {
     const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-40% 0px -55% 0px' });
     NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) obs.observe(el); });
@@ -54,6 +56,7 @@ export default function Home() {
           <div className="photoWrap">
             <div className="photo"><Pic src="/images/photo.jpg" alt={person.name} fallback="PS" /></div>
             <span className="loc">{person.location}</span>
+            <div className="neural"><NeuralCard key={replay} active onReplay={() => setReplay((n) => n + 1)} /></div>
           </div>
           <div className="heroText">
             <div className="eyebrow">{person.tagline.toUpperCase()}</div>

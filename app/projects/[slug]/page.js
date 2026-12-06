@@ -113,10 +113,6 @@ function Deep({ p, x, live, pics }) {
         <div className="exec">{x.exec.map((e) => <div key={e.k}><span className="kind">{e.k}</span><b>{e.t}</b><p>{e.d}</p></div>)}</div>
       </Sec>
 
-      <Sec eyebrow="DESIGN DECISIONS" title={x.decisionsTitle}>
-        <div className="exec two">{x.decisions.map((d) => <div key={d.t}><b>{d.t}</b><p>{d.d}</p></div>)}</div>
-      </Sec>
-
       <Sec eyebrow="WHAT IT’S BUILT ON" title="Real APIs, not a mock-up.">
         <dl className="built">{x.builtOn.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </Sec>

@@ -42,7 +42,6 @@ export default async function Project({ params }) {
           <div className="tags">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
           <div className="pdActs">
             <a className="mini" href={live} {...(live.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>Try it →</a>
-            <a className="mini ghost" href={p.code} target="_blank" rel="noreferrer">View code</a>
           </div>
         </div>
       </article>
@@ -75,7 +74,6 @@ function Deep({ p, x, live, pics }) {
         <p className="dPitch">{x.pitch}</p>
         <div className="pdActs">
           <a className="mini" href={live} {...ext}>Try it live →</a>
-          <a className="mini ghost" href={p.code} target="_blank" rel="noreferrer">View code</a>
         </div>
         <div className="dStack">{x.stack.map((t) => <span key={t}>{t}</span>)}</div>
       </header>

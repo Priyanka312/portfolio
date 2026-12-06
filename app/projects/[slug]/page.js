@@ -117,13 +117,6 @@ function Deep({ p, x, live, pics }) {
         <dl className="built">{x.builtOn.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </Sec>
 
-      <Sec eyebrow="LIMITS AND NEXT STEPS" title="Where it goes next.">
-        <div className="exec two">
-          <div><b>Known limits</b><ul>{x.limits.map((l) => <li key={l}>{l}</li>)}</ul></div>
-          <div><b>Next</b><ul>{x.next.map((l) => <li key={l}>{l}</li>)}</ul></div>
-        </div>
-      </Sec>
-
       {pics.length > 0 && <Sec eyebrow="SCREENS" title="Inside the app."><div className="gallery">{pics.map((src) => <img key={src} src={src} alt={`${p.name} screenshot`} loading="lazy" />)}</div></Sec>}
 
       <div className="dCta"><a className="mini" href={live} {...ext}>Open {p.name} →</a></div>

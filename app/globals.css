@@ -6,8 +6,11 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--text); background-color: var(--bg);
-  background-image: radial-gradient(rgba(242,179,61,.45) 1.2px, transparent 1.6px);
-  background-size: 34px 34px; background-attachment: fixed;
+}
+body > main { position: relative; z-index: 1; }
+/* Phones and tablets: a still dot pattern (the moving dots follow a mouse, which touch screens don't have). */
+@media (pointer: coarse) {
+  body { background-image: radial-gradient(rgba(242,179,61,.45) 1.2px, transparent 1.6px); background-size: 34px 34px; background-attachment: fixed; }
 }
 a { color: var(--gold); text-decoration: none; }
 a:hover { color: #FFD27A; }

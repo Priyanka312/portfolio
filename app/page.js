@@ -119,17 +119,18 @@ export default function Home() {
         <h2>Things I&apos;ve shipped</h2>
         <div className="ships">
           {ships.map((p) => (
-            <article key={p.name} className="ship" style={{ '--c': p.color }}>
+            <article key={p.name} id={p.slug} className="ship" style={{ '--c': p.color }}>
               <div className="shot"><Pic src={p.image} alt={`${p.name} screenshot`} fallback={<span>{p.name}</span>} /></div>
               <div className="shipBody">
-                <div className="title">{p.name}</div>
+                <div className="title shipTitle">{p.name}
+                  <span className="shipActs">
+                    <a className="mini" href={p.live} {...(p.live.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>Try it →</a>
+                    <a className="mini ghost" href={`/projects/${p.slug}`}>View project</a>
+                  </span>
+                </div>
                 <div className="sub">{p.sub}</div>
                 <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
                 <div className="tags">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-                <div className="shipActs">
-                  <a className="mini" href={p.live} {...(p.live.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>Try it →</a>
-                  <a className="mini ghost" href={p.code} target="_blank" rel="noreferrer">View code</a>
-                </div>
               </div>
             </article>
           ))}

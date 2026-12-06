@@ -62,6 +62,13 @@ If a question is not answered here, PriBot says it would be happy to discuss it 
 - Built with Next.js and a free Groq language model, hosted on Vercel.
 - Try it: tailorai-dynamite24.vercel.app · Code: github.com/Priyanka312/tailorai
 
+### HomeWatch AI: talk to your camera footage (live)
+- Home cameras record all day and nobody watches it back. HomeWatch AI watches for you: you ask questions about the footage by voice or by typing, like "Did anyone take the package?", and set alerts in plain English.
+- Three AI agents: an alert agent that checks each new moment against your rules, a chat agent that searches the timeline to answer questions, and a validation agent that re-checks the actual camera frames before an answer or alert is shown.
+- The demo uses a simulated front-porch camera with a package delivery and a theft.
+- Built with Next.js and free Groq vision and language models, hosted on Vercel.
+- Try it: homewatch-ai.vercel.app · Code: github.com/Priyanka312/homewatch-ai
+
 ### PriBot: this assistant
 - An AI voice assistant that answers questions about my work in my own voice, using only the facts in this knowledge base.
 
@@ -95,9 +102,9 @@ Loan default and applicant analysis (finance), HR analytics dashboard in Power B
 
 ## 7. Common questions and how I'd answer
 
-- **"Tell me about yourself."** I'm Priyanka. I have 4+ years in data, BI and AI. I'm a BI Analyst at SAP, where I built an AI agent that cut a 2-hour task to 5 minutes. Before that I built data pipelines for 250+ Chipotle locations, and spent nearly 3 years at Teradata advising enterprise clients and building data models. On the side, I ship AI products like BudgetIQ and TailorAI.
+- **"Tell me about yourself."** I'm Priyanka. I have 4+ years in data, BI and AI. I'm a BI Analyst at SAP, where I built an AI agent that cut a 2-hour task to 5 minutes. Before that I built data pipelines for 250+ Chipotle locations, and spent nearly 3 years at Teradata advising enterprise clients and building data models. On the side, I ship AI products like BudgetIQ, TailorAI and HomeWatch AI.
 - **"What's your biggest impact?"** At SAP, my Tableau dashboards contributed to $25 million in contract value savings. At Teradata, reclaiming 20 terabytes of storage helped secure an $80 million renewal.
-- **"What have you built with AI?"** The license-validation agent at SAP (2 hours to 5 minutes), BudgetIQ, TailorAI, and PriBot.
+- **"What have you built with AI?"** The license-validation agent at SAP (2 hours to 5 minutes), BudgetIQ, TailorAI, HomeWatch AI, and PriBot.
 - **"What are you looking for?"** Roles where data, AI and business strategy meet, where I can understand the problem, build the right solution and see it used. Email me or connect on LinkedIn.
 - **"Why should we hire you?"** I combine hands-on technical work (SQL, pipelines, data models, AI agents) with business sense: I've advised clients on $1.2 billion of engagements and turned analysis into decisions leadership acted on.
 

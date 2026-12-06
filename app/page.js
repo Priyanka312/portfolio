@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Skills from '../components/Skills.js';
 import ChatBot from '../components/ChatBot.js';
 import NeuralCard from '../components/NeuralCard.js';
-import { person, education, jobs, ships } from '../lib/profile.js';
+import { person, education, jobs, ships, duration } from '../lib/profile.js';
 
 // Shows the picture if the file exists in /public/images, otherwise the fallback text.
 function Pic({ src, alt, fallback }) {
@@ -74,14 +74,16 @@ export default function Home() {
       <section id="education" className="wrap">
         <Eyebrow>EDUCATION</Eyebrow>
         <h2>My academic path</h2>
-        <article className="card" style={{ '--c': '#E5484D' }}>
-          <div className="logo" style={education.logoBg ? { background: education.logoBg } : undefined}><Pic src={education.logo} alt={education.school} fallback="Drexel" /></div>
-          <div className="body">
-            <div className="title">{education.school}</div>
-            <div className="role">{education.degree}</div>
-            <div className="meta"><span className="when">{education.when}</span><span>{education.gpa}</span><span>{education.where}</span></div>
-            <div className="tags">{education.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+        <article className="job" style={{ '--c': '#F2B33D' }}>
+          <div className="jobHead">
+            <div className="logo" style={education.logoBg ? { background: education.logoBg } : undefined}><Pic src={education.logo} alt={education.school} fallback="Drexel" /></div>
+            <div className="jobId">
+              <div className="title">{education.school}<span className="type">Master&apos;s</span></div>
+              <div className="role">{education.degree}</div>
+              <div className="meta"><span className="when">{education.when}</span><span>{education.gpa}</span><span>{education.where}</span></div>
+            </div>
           </div>
+          <div className="tags">{education.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
         </article>
       </section>
 
@@ -90,18 +92,20 @@ export default function Home() {
         <h2>Where I made an impact</h2>
         <div className="stack">
           {jobs.map((j) => (
-            <article key={j.co} className="card" style={{ '--c': j.color }}>
-              <div className="logo"><Pic src={j.logo} alt={j.co} fallback={j.co.split(' ')[0]} /></div>
-              <div className="body">
-                <div className="title">{j.co}<span className="type">{j.type}</span></div>
-                <div className="role">{j.role}</div>
-                <div className="meta">
-                  <span className="when">{j.when}</span><span>{j.industry}</span>
-                  {j.stats.map(([n, l]) => <span key={l}><b>{n}</b> {l}</span>)}
+            <article key={j.co} className="job" style={{ '--c': j.color }}>
+              <div className="jobHead">
+                <div className="logo"><Pic src={j.logo} alt={j.co} fallback={j.co.split(' ')[0]} /></div>
+                <div className="jobId">
+                  <div className="title"><a className="co" href={j.href} target="_blank" rel="noreferrer">{j.co}</a><span className="type">{j.type}</span></div>
+                  <div className="focus"><i aria-hidden="true" />{j.focus}</div>
+                  <div className="role">{j.role}</div>
+                  <div className="meta"><span className="when">{j.when}</span>{j.where && <span>{j.where}</span>}</div>
                 </div>
-                <ul>{j.points.map(([a, h, z]) => <li key={h}>{a}<strong>{h}</strong>{z}</li>)}</ul>
-                <div className="tags">{j.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                <span className="dur">{duration(j.start, j.end)}</span>
               </div>
+              <div className="stats">{j.stats.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
+              <ul className="pts">{j.points.map((t) => <li key={t}>{t.split('**').map((x, i) => (i % 2 ? <strong key={i}>{x}</strong> : x))}</li>)}</ul>
+              <div className="tags">{j.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
             </article>
           ))}
         </div>
@@ -115,13 +119,14 @@ export default function Home() {
             <article key={p.name} className="ship" style={{ '--c': p.color }}>
               <div className="shot"><Pic src={p.image} alt={`${p.name} screenshot`} fallback={<span>{p.name}</span>} /></div>
               <div className="shipBody">
-                <div className="title">{p.name}
-                  <a className="mini" href={p.live} {...(p.live.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>Try it</a>
-                  <a className="mini ghost" href={p.code} target="_blank" rel="noreferrer">View code</a>
-                </div>
+                <div className="title">{p.name}</div>
                 <div className="sub">{p.sub}</div>
                 <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
                 <div className="tags">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                <div className="shipActs">
+                  <a className="mini" href={p.live} {...(p.live.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>Try it →</a>
+                  <a className="mini ghost" href={p.code} target="_blank" rel="noreferrer">View code</a>
+                </div>
               </div>
             </article>
           ))}
@@ -136,7 +141,6 @@ export default function Home() {
             <a className="btn gold" href={`mailto:${person.email}`}>Email me</a>
             <a className="btn" href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a className="btn" href={person.github} target="_blank" rel="noreferrer">GitHub</a>
-            <a className="btn" href={person.resume} target="_blank" rel="noreferrer">Resume (PDF)</a>
           </div>
         </div>
       </section>

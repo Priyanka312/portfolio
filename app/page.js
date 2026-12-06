@@ -64,8 +64,8 @@ export default function Home() {
               {person.headline.map(([plain, gold], i) => <span key={i}>{plain}{gold && <em>{gold}</em>}{i < person.headline.length - 1 ? ' ' : ''}</span>)}
               <span className="caret" aria-hidden="true">|</span>
             </p>
-            <p className="intro">{person.intro}</p>
             <div className="keys">{person.keywords.map((k) => <span key={k}>{k}</span>)}</div>
+            <p className="intro">{person.intro}</p>
           </div>
         </div>
       </section>

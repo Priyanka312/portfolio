@@ -1,6 +1,7 @@
 import { Inter } from 'next/font/google';
 import './globals.css';
 import DotGrid from '../components/DotGrid.js';
+import BackToTop from '../components/BackToTop.js';
 
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'] });
 
@@ -12,7 +13,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}><DotGrid />{children}</body>
+      <body className={inter.className}><DotGrid />{children}<BackToTop /></body>
     </html>
   );
 }

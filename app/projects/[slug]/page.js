@@ -98,7 +98,7 @@ function Deep({ p, x, live, pics }) {
 
       {x.next && <Sec eyebrow="ROADMAP" title={x.nextTitle} intro={x.nextIntro}>
         <div className="steps">{x.next.map(([t, d]) => (
-          <article key={t} className="step soon"><div className="stepTop"><span className="kind">Coming next</span></div><h3>{t}</h3><p>{d}</p></article>
+          <article key={t} className="step soon"><h3>{t}</h3><p>{d}</p></article>
         ))}</div>
       </Sec>}
 

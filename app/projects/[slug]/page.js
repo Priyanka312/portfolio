@@ -76,16 +76,19 @@ function Deep({ p, x, live, pics }) {
           <a className="mini" href={live} {...ext}>Try it live →</a>
         </div>
         <div className="dStack">{x.stack.map((t) => <span key={t}>{t}</span>)}</div>
+        {x.stats && <div className="dStats">{x.stats.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>}
       </header>
       {p.image && <img className="dBanner" src={p.image} alt={`${p.name} banner`} />}
 
       <Sec eyebrow="THE PROBLEM" title={x.problemTitle}><p className="dBody">{x.problemBody}</p></Sec>
 
       <Sec eyebrow="HOW A REQUEST FLOWS" title={x.flowTitle} intro={x.flowIntro}>
-        <div className="legend"><span className="lg agent" /> agent: does its own step with its tools <span className="lg" /> you or the workflow</div>
+        <div className="legend"><span className="lg agent" /> agent: does its own step with its tools {x.flow.some((f) => f.you) && <><span className="lg you" /> your decision</>} <span className="lg" /> {x.flow.some((f) => f.you) ? 'automated' : 'you or the workflow'}</div>
         <ol className="flow">
           {x.flow.map((f, i) => (
-            <li key={i} className={[f.parallel && 'par', f.agent && 'agent'].filter(Boolean).join(' ') || undefined}>
+            <li key={i} className={[f.parallel && 'par', f.agent && 'agent', f.you && 'you'].filter(Boolean).join(' ') || undefined}>
+              {f.you && <span className="who">YOU</span>}
+              {f.agent && <span className="who">AGENT</span>}
               <b>{f.t}</b>
               {f.cells && <div className="cells">{f.cells.map((c) => <span key={c}>{c}</span>)}<span className="more">+ more, all at once</span></div>}
               <span className="fd">{f.d}</span>
@@ -127,6 +130,13 @@ function Deep({ p, x, live, pics }) {
           ))}
         </div>
       </Sec>
+
+      {x.tradeoffs && <Sec eyebrow="DECISIONS AND TRADEOFFS" title="What I chose, and what it costs.">
+        <div className="trade">
+          <div className="tradeHead"><span>Decision</span><span>Why</span><span>Tradeoff</span></div>
+          {x.tradeoffs.map(([d, w, t]) => <div key={d} className="tradeRow"><b>{d}</b><span>{w}</span><span className="cost">{t}</span></div>)}
+        </div>
+      </Sec>}
 
       <Sec eyebrow="WHAT IT’S BUILT ON" title={x.builtTitle}>
         <div className="builtGrid">{x.builtOn.map(([k, v]) => <div key={k}><span>{k}</span><p>{v}</p></div>)}</div>

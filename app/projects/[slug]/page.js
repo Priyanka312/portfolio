@@ -64,7 +64,7 @@ function Sec({ eyebrow, title, intro, children }) {
 function Deep({ p, x, live, pics }) {
   const ext = live.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {};
   return (
-    <main className="wrap pd deep" style={{ '--c': p.color }}>
+    <main className="wrap pd deep" style={{ '--c': p.color, ...(x.agentColor ? { '--agent': x.agentColor } : {}) }}>
       <a className="back" href={`/#${p.slug}`}>← Back to projects</a>
 
       <header className="dHero">
@@ -110,18 +110,21 @@ function Deep({ p, x, live, pics }) {
 
       <Sec eyebrow="EXECUTION MODEL" title={x.execTitle}>
         <div className="xp">
-          <div className="xpRow">
-            <div className="xpLabel hi">{x.exec.parallel.label}</div>
-            <div className="xpPar">{x.exec.parallel.cells.map((c) => <span key={c} className="xpBox on">{c}</span>)}</div>
-            <div className="xpNote">{x.exec.parallel.note}</div>
-          </div>
-          <div className="xpRow">
-            <div className="xpLabel">{x.exec.sequential.label}</div>
-            <div className="xpSeq">{x.exec.sequential.chain.map((c, i) => (
-              <span key={c} className="xpStep">{i > 0 && <svg className="xpArrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h36M30 1l6 5-6 5" /></svg>}<span className="xpBox">{c}</span></span>
-            ))}</div>
-            <div className="xpNote">{x.exec.sequential.note}</div>
-          </div>
+          {x.exec.map((r) => (
+            <div key={r.label} className="xpRow">
+              <div className={`xpLabel${r.type === 'sequential' ? '' : ' hi'}`}>{r.label}</div>
+              {r.type === 'parallel' && <div className="xpPar">{r.cells.map((c) => <span key={c} className="xpBox on">{c}</span>)}</div>}
+              {r.type === 'sequential' && <div className="xpSeq">{r.chain.map((c, i) => (
+                <span key={c} className="xpStep">{i > 0 && <svg className="xpArrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h36M30 1l6 5-6 5" /></svg>}<span className="xpBox">{c}</span></span>
+              ))}</div>}
+              {r.type === 'fork' && <div className="xpFork">
+                <span className="xpBox">{r.from}</span>
+                <svg className="xpBranch" viewBox="0 0 70 90" aria-hidden="true"><path d="M0 45 L60 12 M54 8l7 4-5 6" /><path className="dash" d="M0 45 L60 78 M55 83l6-5-7-3" /></svg>
+                <div className="xpEnds"><span className="xpBox plain">{r.main}</span><span className="xpBox on dashed">{r.alt}</span></div>
+              </div>}
+              {r.note && <div className="xpNote">{r.note}</div>}
+            </div>
+          ))}
         </div>
       </Sec>
 

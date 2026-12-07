@@ -98,7 +98,7 @@ function Deep({ p, x, live, pics }) {
         </ol>
       </Sec>
 
-      <Sec eyebrow="WHAT EACH STEP DOES" title={x.stepsTitle}>
+      {x.steps && <Sec eyebrow="WHAT EACH STEP DOES" title={x.stepsTitle}>
         <div className="steps">
           {x.steps.map((s, i) => (
             <article key={s.n} className="step">
@@ -109,7 +109,7 @@ function Deep({ p, x, live, pics }) {
             </article>
           ))}
         </div>
-      </Sec>
+      </Sec>}
 
       <Sec eyebrow="EXECUTION MODEL" title={x.execTitle}>
         <div className="xp">

@@ -317,3 +317,4 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 @media (max-width: 600px) { .toTop { left: 16px; bottom: 16px; width: 42px; height: 42px; } }
 .tradeHead.two, .tradeRow.two { grid-template-columns: 1fr 3fr; }
 .flow .tools { overflow-wrap: anywhere; }
+.dStats span { line-height: 1.4; }

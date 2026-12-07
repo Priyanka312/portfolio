@@ -131,6 +131,13 @@ function Deep({ p, x, live, pics }) {
         </div>
       </Sec>
 
+      {x.who && <Sec eyebrow="WHO IT’S FOR" title={x.whoTitle}>
+        <div className="trade">
+          <div className="tradeHead two"><span>Who</span><span>Example question</span></div>
+          {x.who.map(([w, q]) => <div key={w} className="tradeRow two"><b>{w}</b><span>{q}</span></div>)}
+        </div>
+      </Sec>}
+
       {x.tradeoffs && <Sec eyebrow="DECISIONS AND TRADEOFFS" title="What I chose, and what it costs.">
         <div className="trade">
           <div className="tradeHead"><span>Decision</span><span>Why</span><span>Tradeoff</span></div>

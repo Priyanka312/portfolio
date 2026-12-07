@@ -96,6 +96,12 @@ function Deep({ p, x, live, pics }) {
         ))}</div>
       </Sec>}
 
+      {x.next && <Sec eyebrow="ROADMAP" title={x.nextTitle} intro={x.nextIntro}>
+        <div className="steps">{x.next.map(([t, d]) => (
+          <article key={t} className="step soon"><div className="stepTop"><span className="kind">Coming next</span></div><h3>{t}</h3><p>{d}</p></article>
+        ))}</div>
+      </Sec>}
+
       <Sec eyebrow={x.how ? "ARCHITECTURE" : "HOW A REQUEST FLOWS"} title={x.flowTitle} intro={x.flowIntro}>
         <div className="legend"><span className="lg agent" /> agent: calls tools and decides the next step itself {(x.flow || x.arch.flat()).some((f) => f && f.you) && <><span className="lg you" /> you</>} <span className="lg" /> fixed step</div>
         {x.arch ? (

@@ -151,7 +151,11 @@ export default function Home() {
 
       <footer className="foot">
         <span>© {new Date().getFullYear()} Priyanka Silveri. All rights reserved.</span>
-        <span className="built">Built with <a href="https://claude.com/claude-code" target="_blank" rel="noreferrer">Claude Code</a>, <a href="https://elevenlabs.io" target="_blank" rel="noreferrer">ElevenLabs</a>, <a href="https://n8n.io" target="_blank" rel="noreferrer">n8n</a> and native human ingenuity</span>
+        <span className="built">Built with
+          {[['Claude Code', 'https://claude.com/claude-code', '/images/tools/claude-code.png'], ['ElevenLabs', 'https://elevenlabs.io', '/images/tools/elevenlabs.png'], ['n8n', 'https://n8n.io', '/images/tools/n8n.png']].map(([n, href, img]) => (
+            <a key={n} className="tool" href={href} target="_blank" rel="noreferrer" title={n}><Pic src={img} alt={n} fallback={<span>{n}</span>} /></a>
+          ))}
+          <em>and native human ingenuity</em></span>
       </footer>
       <ChatBot />
     </main>

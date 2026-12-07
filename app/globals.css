@@ -349,3 +349,11 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 .contact p { max-width: 560px; margin-left: auto; margin-right: auto; }
 .foot .built a { color: var(--soft); font-weight: 600; border-bottom: 1px dashed rgba(255,255,255,.2); }
 .foot .built a:hover { color: var(--gold); border-color: var(--gold); }
+.foot { justify-content: flex-start; align-items: center; gap: 12px 28px; }
+.foot .built { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.foot .built a.tool { border: 0; display: inline-flex; align-items: center; }
+.foot .built a.tool img { height: 22px; width: auto; display: block; opacity: .85; transition: opacity .2s; }
+.foot .built a.tool:hover img { opacity: 1; }
+.foot .built a.tool span { color: var(--soft); font-weight: 600; border-bottom: 1px dashed rgba(255,255,255,.2); }
+.foot .built a.tool:hover span { color: var(--gold); }
+.foot .built em { color: var(--gold); font-size: 14px; }

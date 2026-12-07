@@ -138,10 +138,11 @@ export default function Home() {
 
       <section id="contact" className="wrap">
         <div className="contact">
-          <h2>Let&apos;s connect</h2>
-          <p>Open for opportunities.</p>
+          <div className="eyebrow">LET&apos;S CONNECT</div>
+          <h2>Open to the right opportunity.</h2>
+          <p>Product, strategy, or operations. If you&apos;re building in AI, data, or SaaS, I&apos;d love to connect.</p>
           <div className="btns">
-            <a className="btn gold" href={`mailto:${person.email}`}>Email me</a>
+            <a className="btn gold" href={`mailto:${person.email}`}>Send an email</a>
             <a className="btn" href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a className="btn" href={person.github} target="_blank" rel="noreferrer">GitHub</a>
           </div>

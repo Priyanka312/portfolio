@@ -360,3 +360,4 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 .foot .built a.tool img[alt='Claude Code'] { height: 36px; }
 .foot .built a.tool img[alt='ElevenLabs'] { height: 24px; }
 .foot .built a.tool img[alt='n8n'] { height: 19px; }
+.foot { padding-bottom: 88px; }

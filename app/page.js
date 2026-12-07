@@ -151,7 +151,7 @@ export default function Home() {
 
       <footer className="foot">
         <span>© {new Date().getFullYear()} Priyanka Silveri. All rights reserved.</span>
-        <span>Built with <span className="heart" aria-label="love">♥</span> and native human ingenuity</span>
+        <span className="built">Built with <a href="https://claude.com/claude-code" target="_blank" rel="noreferrer">Claude Code</a>, <a href="https://elevenlabs.io" target="_blank" rel="noreferrer">ElevenLabs</a>, <a href="https://n8n.io" target="_blank" rel="noreferrer">n8n</a> and native human ingenuity</span>
       </footer>
       <ChatBot />
     </main>

@@ -347,3 +347,5 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 @media (max-width: 600px) { .foot { justify-content: center; text-align: center; } }
 .contact .eyebrow { justify-content: center; margin-bottom: 4px; }
 .contact p { max-width: 560px; margin-left: auto; margin-right: auto; }
+.foot .built a { color: var(--soft); font-weight: 600; border-bottom: 1px dashed rgba(255,255,255,.2); }
+.foot .built a:hover { color: var(--gold); border-color: var(--gold); }

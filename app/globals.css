@@ -318,3 +318,4 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 .tradeHead.two, .tradeRow.two { grid-template-columns: 1fr 3fr; }
 .flow .tools { overflow-wrap: anywhere; }
 .dStats span { line-height: 1.4; }
+.dStats b { font-size: clamp(20px, 2.2vw, 26px); }

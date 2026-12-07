@@ -82,7 +82,21 @@ function Deep({ p, x, live, pics }) {
 
       <Sec eyebrow="THE PROBLEM" title={x.problemTitle}><p className="dBody">{x.problemBody}</p></Sec>
 
-      <Sec eyebrow="HOW A REQUEST FLOWS" title={x.flowTitle} intro={x.flowIntro}>
+      {x.fixTitle && <Sec eyebrow="THE FIX" title={x.fixTitle}><p className="dBody">{x.fixBody}</p></Sec>}
+
+      {x.how && <Sec eyebrow="HOW IT WORKS" title={x.howTitle}>
+        <div className="steps four">{x.how.map((h, i) => (
+          <article key={h.t} className="step"><div className="stepTop"><span className="num">{i + 1}</span></div><h3>{h.t}</h3><p>{h.d}</p></article>
+        ))}</div>
+      </Sec>}
+
+      {x.can && <Sec eyebrow="WHAT IT CAN DO" title={x.canTitle}>
+        <div className="steps">{x.can.map(([t, d, w]) => (
+          <article key={t} className="step"><h3>{t}</h3><p>{d}</p><div className="what">{w}</div></article>
+        ))}</div>
+      </Sec>}
+
+      <Sec eyebrow={x.how ? "ARCHITECTURE" : "HOW A REQUEST FLOWS"} title={x.flowTitle} intro={x.flowIntro}>
         <div className="legend"><span className="lg agent" /> agent: calls tools and decides the next step itself {(x.flow || x.arch.flat()).some((f) => f && f.you) && <><span className="lg you" /> you</>} <span className="lg" /> fixed step</div>
         {x.arch ? (
           <div className="arch">
@@ -125,7 +139,7 @@ function Deep({ p, x, live, pics }) {
         </div>
       </Sec>}
 
-      <Sec eyebrow="EXECUTION MODEL" title={x.execTitle}>
+      {x.exec && <Sec eyebrow="EXECUTION MODEL" title={x.execTitle}>
         <div className="xp">
           {x.exec.map((r) => (
             <div key={r.label} className="xpRow">
@@ -143,7 +157,7 @@ function Deep({ p, x, live, pics }) {
             </div>
           ))}
         </div>
-      </Sec>
+      </Sec>}
 
       {x.who && <Sec eyebrow="WHO IT’S FOR" title={x.whoTitle}>
         <div className="trade">
@@ -167,7 +181,11 @@ function Deep({ p, x, live, pics }) {
         ))}</div></div>
       </Sec>}
 
-      <Sec eyebrow="WHAT IT’S BUILT ON" title={x.builtTitle}>
+      {x.security && <Sec eyebrow="SECURITY & PRIVACY" title={x.securityTitle} intro={x.securityIntro}>
+        <div className="exec two">{x.security.map(([t, d]) => <div key={t}><b>{t}</b><p>{d}</p></div>)}</div>
+      </Sec>}
+
+      <Sec eyebrow="WHAT IT’S BUILT ON" title={x.builtTitle || "The stack."}>
         <div className="builtGrid">{x.builtOn.map(([k, v]) => <div key={k}><span>{k}</span><p>{v}</p></div>)}</div>
         {x.liveTitle && <div className="liveBox"><b><i aria-hidden="true" />{x.liveTitle}</b><p>{x.liveBody}</p></div>}
       </Sec>

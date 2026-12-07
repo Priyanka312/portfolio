@@ -90,7 +90,7 @@ function Deep({ p, x, live, pics }) {
         ))}</div>
       </Sec>}
 
-      {x.can && <Sec eyebrow="WHAT IT CAN DO" title={x.canTitle}>
+      {x.can && <Sec eyebrow="WHAT IT CAN DO" title={x.canTitle} intro={x.canIntro}>
         <div className="steps">{x.can.map(([t, d, w]) => (
           <article key={t} className="step"><h3>{t}</h3><p>{d}</p><div className="what">{w}</div></article>
         ))}</div>

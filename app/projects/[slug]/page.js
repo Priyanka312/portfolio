@@ -122,14 +122,6 @@ function Deep({ p, x, live, pics }) {
             ))}</div>
             <div className="xpNote">{x.exec.sequential.note}</div>
           </div>
-          <div className="xpRow">
-            <div className="xpLabel hi">{x.exec.fallback.label}</div>
-            <div className="xpFork">
-              <span className="xpBox">{x.exec.fallback.from}</span>
-              <svg className="xpBranch" viewBox="0 0 70 90" aria-hidden="true"><path d="M0 45 L60 12 M54 8l7 4-5 6" /><path className="dash" d="M0 45 L60 78 M55 83l6-5-7-3" /></svg>
-              <div className="xpEnds"><span className="xpBox plain">{x.exec.fallback.main}</span><span className="xpBox on dashed">{x.exec.fallback.alt}</span></div>
-            </div>
-          </div>
         </div>
       </Sec>
 

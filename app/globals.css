@@ -319,3 +319,21 @@ h2 { margin: 12px 0 24px; font-size: clamp(32px, 5vw, 44px); font-weight: 800; c
 .flow .tools { overflow-wrap: anywhere; }
 .dStats span { line-height: 1.4; }
 .dStats b { font-size: clamp(20px, 2.2vw, 26px); }
+
+/* Two-lane architecture diagram */
+.arch { display: flex; flex-direction: column; gap: 30px; max-width: 760px; margin: 0 auto; }
+.archRow { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; position: relative; }
+.archNode, .archGap { position: relative; }
+.archNode { border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); background: var(--card); border-radius: 14px; padding: 12px 16px; text-align: center; display: flex; flex-direction: column; gap: 3px; }
+.archNode b { color: #fff; font-size: 14.5px; }
+.archNode span { color: var(--muted); font-size: 12.5px; }
+.archNode.span { grid-column: 1 / -1; width: min(100%, 420px); justify-self: center; }
+.archNode.agent { border: 1.5px solid var(--agent); background: linear-gradient(135deg, color-mix(in srgb, var(--agent) 30%, var(--card)), color-mix(in srgb, var(--agent) 10%, var(--card))); box-shadow: 0 0 22px color-mix(in srgb, var(--agent) 18%, transparent); }
+.archNode.you { border: 1.5px solid #F2B33D; background: linear-gradient(135deg, rgba(242,179,61,.16), var(--card)); }
+.archRow:not(:last-child) .archNode::after, .archRow:not(:last-child) .archGap::after { content: '↓'; position: absolute; left: 50%; bottom: -27px; transform: translateX(-50%); color: var(--c); font-weight: 700; }
+.archGap::before { content: ''; position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 1.5px dashed color-mix(in srgb, var(--c) 45%, transparent); }
+@media (max-width: 600px) { .archRow { gap: 10px; } .archNode { padding: 10px; } .archNode b { font-size: 13px; } .archNode span { font-size: 11.5px; } }
+.xpSeq.real { align-items: stretch; }
+.xpSeq.real .xpStep { align-items: center; min-width: 150px; }
+.xpSeq.real .archNode { flex: 1; height: 100%; justify-content: center; }
+.xpSeq.real .archNode span { font-size: 12px; }

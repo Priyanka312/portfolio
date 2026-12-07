@@ -83,7 +83,20 @@ function Deep({ p, x, live, pics }) {
       <Sec eyebrow="THE PROBLEM" title={x.problemTitle}><p className="dBody">{x.problemBody}</p></Sec>
 
       <Sec eyebrow="HOW A REQUEST FLOWS" title={x.flowTitle} intro={x.flowIntro}>
-        <div className="legend"><span className="lg agent" /> agent: does its own step with its tools {x.flow.some((f) => f.you) && <><span className="lg you" /> your decision</>} <span className="lg" /> {x.flow.some((f) => f.you) ? 'automated' : 'you or the workflow'}</div>
+        <div className="legend"><span className="lg agent" /> agent: calls tools and decides the next step itself {(x.flow || x.arch.flat()).some((f) => f && f.you) && <><span className="lg you" /> you</>} <span className="lg" /> fixed step</div>
+        {x.arch ? (
+          <div className="arch">
+            {x.arch.map((row, ri) => (
+              <div key={ri} className="archRow">
+                {row.map((n, ci) => n ? (
+                  <div key={ci} className={['archNode', n.agent && 'agent', n.you && 'you', n.span && 'span'].filter(Boolean).join(' ')}>
+                    <b>{n.t}</b><span>{n.d}</span>
+                  </div>
+                ) : <div key={ci} className="archGap" aria-hidden="true" />)}
+              </div>
+            ))}
+          </div>
+        ) : (
         <ol className="flow">
           {x.flow.map((f, i) => (
             <li key={i} className={[f.parallel && 'par', f.agent && 'agent', f.you && 'you'].filter(Boolean).join(' ') || undefined}>
@@ -96,6 +109,7 @@ function Deep({ p, x, live, pics }) {
             </li>
           ))}
         </ol>
+        )}
       </Sec>
 
       {x.steps && <Sec eyebrow="WHAT EACH STEP DOES" title={x.stepsTitle}>
@@ -143,6 +157,14 @@ function Deep({ p, x, live, pics }) {
           <div className="tradeHead"><span>Decision</span><span>Why</span><span>Tradeoff</span></div>
           {x.tradeoffs.map(([d, w, t]) => <div key={d} className="tradeRow"><b>{d}</b><span>{w}</span><span className="cost">{t}</span></div>)}
         </div>
+      </Sec>}
+
+      {x.real && <Sec eyebrow="IN THE REAL WORLD" title={x.realTitle} intro={x.realIntro}>
+        <div className="xp"><div className="xpSeq real">{x.real.map((n, i) => (
+          <span key={n.t} className="xpStep">{i > 0 && <svg className="xpArrow" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h36M30 1l6 5-6 5" /></svg>}
+            <span className={['archNode', n.agent && 'agent', n.you && 'you'].filter(Boolean).join(' ')}><b>{n.t}</b><span>{n.d}</span></span>
+          </span>
+        ))}</div></div>
       </Sec>}
 
       <Sec eyebrow="WHAT IT’S BUILT ON" title={x.builtTitle}>
